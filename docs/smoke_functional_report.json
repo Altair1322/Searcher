@@ -1,0 +1,253 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "results": [
+    {
+      "case_id": "SM-01",
+      "title": "Healthcheck",
+      "kind": "smoke",
+      "ok": true,
+      "detail": "{\"status\":\"ok\"}"
+    },
+    {
+      "case_id": "SM-02",
+      "title": "UI index отдаётся",
+      "kind": "smoke",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case_id": "SM-03",
+      "title": "Статика app.js",
+      "kind": "smoke",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case_id": "AUTH-P01",
+      "title": "Регистрация пользователя A",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"id\":3,\"username\":\"qa_a_895041\"}"
+    },
+    {
+      "case_id": "AUTH-P02",
+      "title": "Логин A",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidXNlcm5hbWUiOiJxYV9hXzg5NTA0MSIsImV4cCI6MTc5NzQ5OTg0Mn0._-fp5Ue4ME2c6Rsif2HTgHDEkcfsyg96V4"
+    },
+    {
+      "case_id": "AUTH-P03",
+      "title": "Профиль /me",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"id\":3,\"username\":\"qa_a_895041\"}"
+    },
+    {
+      "case_id": "AUTH-P04",
+      "title": "Регистрация пользователя B",
+      "kind": "positive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case_id": "AUTH-P05",
+      "title": "Логин B",
+      "kind": "positive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case_id": "AUTH-N01",
+      "title": "Дубликат username",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"USERNAME_TAKEN\",\"message\":\"Такое имя уже занято. Выберите другое.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "AUTH-N02",
+      "title": "Неверный пароль",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"AUTH_INVALID\",\"message\":\"Неверное имя или пароль.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "AUTH-N03",
+      "title": "Кириллица в username",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Проверьте введённые данные. username: имя: только латиница, цифры, _ и -, от 3 до 32 символов\",\"details\":{\"errors\":[{\"field\":\"username\",\"message\":\"имя: т"
+    },
+    {
+      "case_id": "AUTH-N04",
+      "title": "Очередь без токена",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Нужно войти в аккаунт.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "AUTH-N05",
+      "title": "Битый JWT",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Сессия недействительна. Войдите снова.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "MOV-P01",
+      "title": "Поиск OMDb matrix",
+      "kind": "positive",
+      "ok": true,
+      "detail": "status=200, count=8, body=[{\"external_id\":\"tt0133093\",\"title\":\"The Matrix\",\"year\":\"1999\",\"type\":\"movie\",\"poster\":\"https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEy"
+    },
+    {
+      "case_id": "MOV-N01",
+      "title": "Пустой поисковый запрос",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Введите название фильма или сериала.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "MOV-N02",
+      "title": "Ничего не найдено",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"MOVIE_NOT_FOUND\",\"message\":\"Ничего не найдено по этому запросу.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "QUE-P01",
+      "title": "Ручное добавление фильма",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"id\":4,\"position\":1,\"status\":\"planned\",\"progress_episode\":0,\"progress_minutes\":0,\"runtime_minutes\":120,\"episode_count\":null,\"avg_episode_minutes\":null,\"remaining_minutes\":120,\"plannable\":true,\"plan_e"
+    },
+    {
+      "case_id": "QUE-P02",
+      "title": "Ручное добавление сериала",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"id\":5,\"position\":2,\"status\":\"planned\",\"progress_episode\":0,\"progress_minutes\":0,\"runtime_minutes\":null,\"episode_count\":3,\"avg_episode_minutes\":40,\"remaining_minutes\":120,\"plannable\":true,\"plan_error"
+    },
+    {
+      "case_id": "QUE-P03",
+      "title": "Добавление из поиска OMDb",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"id\":6,\"position\":3,\"status\":\"planned\",\"progress_episode\":0,\"progress_minutes\":0,\"runtime_minutes\":136,\"episode_count\":null,\"avg_episode_minutes\":null,\"remaining_minutes\":136,\"plannable\":true,\"plan_error\":null,\"media\":{"
+    },
+    {
+      "case_id": "QUE-P04",
+      "title": "Список очереди A",
+      "kind": "positive",
+      "ok": true,
+      "detail": "count=3"
+    },
+    {
+      "case_id": "QUE-P05",
+      "title": "Смена порядка очереди",
+      "kind": "positive",
+      "ok": true,
+      "detail": "[{\"id\":6,\"position\":1,\"status\":\"planned\",\"progress_episode\":0,\"progress_minutes\":0,\"runtime_minutes\":136,\"episode_count\":null,\"avg_episode_minutes\":null,\"remain"
+    },
+    {
+      "case_id": "QUE-P06",
+      "title": "Обновление прогресса фильма",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"id\":4,\"position\":1,\"status\":\"watching\",\"progress_episode\":0,\"progress_minutes\":30,\"runtime_minutes\":120,\"episode_count\":null,\"avg_episode_minutes\":null,\"remaining_minutes\":90,\"plannable\":true,\"plan_"
+    },
+    {
+      "case_id": "QUE-N01",
+      "title": "Сериал без длительности серий",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"MEDIA_INCOMPLETE\",\"message\":\"Для «Bad Series» не хватает данных: укажите число серий и среднюю продолжительность серии в минутах.\",\"details\":{\"title\":\"Bad Series\"}}}"
+    },
+    {
+      "case_id": "QUE-N02",
+      "title": "Фильм без runtime",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"MEDIA_INCOMPLETE\",\"message\":\"Для «Bad Movie» не хватает данных: укажите длительность фильма в минутах.\",\"details\":{\"title\":\"Bad Movie\"}}}"
+    },
+    {
+      "case_id": "QUE-N03",
+      "title": "Прогресс больше длительности",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Прогресс больше длительности фильма.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "QUE-N04",
+      "title": "Удаление чужого элемента",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Элемент очереди не найден.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "QUE-N05",
+      "title": "Изоляция очереди B пустая",
+      "kind": "negative",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "case_id": "QUE-N06",
+      "title": "Некорректный reorder",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"INVALID_ORDER\",\"message\":\"Список id не совпадает с вашей очередью.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "PLAN-P01",
+      "title": "Сводка оставшегося времени",
+      "kind": "positive",
+      "ok": true,
+      "detail": "summary=346, expected=346"
+    },
+    {
+      "case_id": "PLAN-P02",
+      "title": "План на 90 минут",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"message\": \"За отведённое время получится посмотреть часть очереди. Всего осталось 346 мин.\", \"segments\": [{\"queue_item_id\": 4, \"title\": \"Smoke Film 895041\", \"kind\": \"movie\", \"minutes\": 90, \"completes_item\": true, \"partial\": false, \"full_e"
+    },
+    {
+      "case_id": "PLAN-P03",
+      "title": "План когда очередь целиком влезает",
+      "kind": "positive",
+      "ok": true,
+      "detail": "Вся очередь укладывается в свободное время. Останется 99654 мин."
+    },
+    {
+      "case_id": "QUE-P07",
+      "title": "Отметить фильм просмотренным",
+      "kind": "positive",
+      "ok": true,
+      "detail": "{\"id\":4,\"position\":1,\"status\":\"done\",\"progress_episode\":0,\"progress_minutes\":120,\"runtime_minutes\":120,\"episode_count\":null,\"avg_episode_minutes\":null,\"remainin"
+    },
+    {
+      "case_id": "PLAN-N01",
+      "title": "План при пустой очереди",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"QUEUE_EMPTY\",\"message\":\"Очередь пуста. Добавьте фильм или сериал.\",\"details\":{}}}"
+    },
+    {
+      "case_id": "PLAN-N02",
+      "title": "Отрицательное свободное время",
+      "kind": "negative",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Проверьте введённые данные. available_minutes: Input should be greater than or equal to 0\",\"details\":{\"errors\":[{\"field\":\"available_minutes\",\"message\":\"I"
+    },
+    {
+      "case_id": "QUE-P08",
+      "title": "Удаление своего элемента",
+      "kind": "positive",
+      "ok": true,
+      "detail": "status=204"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Очередь просмотра</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Очередь просмотра</h1>
+      <p class="lede">Соберите очередь и посчитайте, что успеете за свободное время.</p>
+    </div>
+    <div id="user-box" class="user-box hidden"></div>
+  </header>
+
+  <div id="banner" class="banner hidden" role="status"></div>
+
+  <main class="layout">
+    <section id="auth-panel" class="card">
+      <div class="tabs">
+        <button type="button" id="tab-login" class="tab active">Вход</button>
+        <button type="button" id="tab-register" class="tab">Регистрация</button>
+      </div>
+      <form id="auth-form">
+        <label>Имя
+          <input name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="латиница, цифры, _">
+        </label>
+        <label>Пароль
+          <input name="password" type="password" autocomplete="current-password" required minlength="4" maxlength="128">
+        </label>
+        <button type="submit" id="auth-submit">Войти</button>
+        <p class="hint">Аккаунт хранится только в локальной базе на этом компьютере.</p>
+      </form>
+    </section>
+
+    <section id="app-panel" class="hidden">
+      <div class="grid">
+        <section class="card">
+          <h2>Поиск</h2>
+          <form id="search-form" class="row">
+            <input name="q" placeholder="Название фильма или сериала" required>
+            <button type="submit">Найти</button>
+          </form>
+          <p class="hint">Нужен ключ OMDb в файле .env. Для сериала после поиска укажите число серий и среднюю длину — OMDb их не отдаёт.</p>
+          <div id="search-results"></div>
+
+          <h2>Добавить вручную</h2>
+          <form id="manual-form" class="stack">
+            <label>Название
+              <input name="title" required maxlength="300">
+            </label>
+            <div class="row">
+              <label>Тип
+                <select name="type">
+                  <option value="movie">Фильм</option>
+                  <option value="series">Сериал</option>
+                </select>
+              </label>
+              <label>Год
+                <input name="year" maxlength="16" placeholder="2014">
+              </label>
+            </div>
+            <div class="row">
+              <label>Длительность, мин
+                <input name="runtime_minutes" type="number" min="1" placeholder="фильм">
+              </label>
+              <label>Серий
+                <input name="episode_count" type="number" min="1" placeholder="сериал">
+              </label>
+              <label>Минут на серию
+                <input name="avg_episode_minutes" type="number" min="1" placeholder="сериал">
+              </label>
+            </div>
+            <button type="submit">В очередь</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Свободное время</h2>
+          <form id="plan-form" class="row">
+            <label>Минут есть сейчас
+              <input name="available_minutes" type="number" min="0" value="90" required>
+            </label>
+            <button type="submit">Составить план</button>
+          </form>
+          <p id="summary" class="summary">Очередь пуста.</p>
+          <div id="plan-result"></div>
+
+          <h2>Очередь</h2>
+          <div id="queue"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
